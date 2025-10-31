@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat com Diretoria - Sistema Futurista</title>
+    <link rel="stylesheet" href="chat.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="title">
+                    <span class="pulse"></span>
+                    CHAT COM A DIRETORIA
+                </h1>
+                <p class="subtitle">Comunicação direta com a equipe diretiva da escola</p>
+            </div>
+            <div class="header-stats">
+                <div class="stat-card">
+                    <div class="stat-icon">💬</div>
+                    <div class="stat-info">
+                        <h3>Online Agora</h3>
+                        <p id="onlineNow">3</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">⏱️</div>
+                    <div class="stat-info">
+                        <h3>Tempo de Resposta</h3>
+                        <p id="responseTime">15min</p>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Chat Area -->
+        <div class="chat-container">
+            <!-- Sidebar -->
+            <div class="sidebar">
+                <div class="sidebar-header">
+                    <h3>👥 Diretoria</h3>
+                    <div class="status-indicator online"></div>
+                </div>
+                
+                <div class="department-list">
+                    <div class="department-item active" data-department="all">
+                        <div class="dept-icon">💼</div>
+                        <div class="dept-info">
+                            <h4>Todos os Setores</h4>
+                            <span class="dept-status">Online</span>
+                        </div>
+                    </div>
+                    <div class="department-item" data-department="pedagogica">
+                        <div class="dept-icon">📚</div>
+                        <div class="dept-info">
+                            <h4>Coord. Pedagógica</h4>
+                            <span class="dept-status">Online</span>
+                        </div>
+                    </div>
+                    <div class="department-item" data-department="administrativa">
+                        <div class="dept-icon">📊</div>
+                        <div class="dept-info">
+                            <h4>Administrativo</h4>
+                            <span class="dept-status">2 min</span>
+                        </div>
+                    </div>
+                    <div class="department-item" data-department="secretaria">
+                        <div class="dept-icon">🏛️</div>
+                        <div class="dept-info">
+                            <h4>Secretaria</h4>
+                            <span class="dept-status">Online</span>
+                        </div>
+                    </div>
+                    <div class="department-item" data-department="disciplina">
+                        <div class="dept-icon">⚖️</div>
+                        <div class="dept-info">
+                            <h4>Orientação Educacional</h4>
+                            <span class="dept-status">5 min</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="quick-actions">
+                    <h4>⚡ Ações Rápidas</h4>
+                    <button class="quick-btn" onclick="sendQuickMessage('agendamento')">
+                        <span>📅</span>
+                        Agendar Reunião
+                    </button>
+                    <button class="quick-btn" onclick="sendQuickMessage('documento')">
+                        <span>📄</span>
+                        Solicitar Documento
+                    </button>
+                    <button class="quick-btn" onclick="sendQuickMessage('duvida')">
+                        <span>❓</span>
+                        Tirar Dúvida
+                    </button>
+                </div>
+
+                <div class="chat-info">
+                    <div class="info-item">
+                        <span>🕒</span>
+                        <span>Horário de Atendimento: 7h-18h</span>
+                    </div>
+                    <div class="info-item">
+                        <span>📞</span>
+                        <span>Emergência: (11) 99999-9999</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chat Area -->
+            <div class="chat-area">
+                <!-- Chat Header -->
+                <div class="chat-header">
+                    <div class="chat-partner">
+                        <div class="partner-avatar">🏫</div>
+                        <div class="partner-info">
+                            <h3>Diretoria Escolar</h3>
+                            <span class="partner-status">Online - Respondendo agora</span>
+                        </div>
+                    </div>
+                    <div class="chat-actions">
+                        <button class="action-btn" onclick="toggleTheme()">
+                            <span>🎨</span>
+                        </button>
+                        <button class="action-btn" onclick="clearChat()">
+                            <span>🗑️</span>
+                        </button>
+                        <button class="action-btn" onclick="exportChat()">
+                            <span>📥</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Messages Container -->
+                <div class="messages-container" id="messagesContainer">
+                    <!-- Messages will be loaded here -->
+                </div>
+
+                <!-- Typing Indicator -->
+                <div class="typing-indicator" id="typingIndicator">
+                    <div class="typing-dots">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                    <span>Diretoria está digitando...</span>
+                </div>
+
+                <!-- Message Input -->
+                <div class="message-input-container">
+                    <div class="input-actions">
+                        <button class="input-btn" onclick="toggleEmojis()">
+                            <span>😊</span>
+                        </button>
+                        <button class="input-btn" onclick="attachFile()">
+                            <span>📎</span>
+                        </button>
+                        <button class="input-btn" onclick="showQuickOptions()">
+                            <span>⚡</span>
+                        </button>
+                    </div>
+                    <div class="emoji-picker" id="emojiPicker">
+                        <div class="emoji-grid">
+                            <span onclick="addEmoji('😊')">😊</span>
+                            <span onclick="addEmoji('😢')">😢</span>
+                            <span onclick="addEmoji('😠')">😠</span>
+                            <span onclick="addEmoji('👍')">👍</span>
+                            <span onclick="addEmoji('❤️')">❤️</span>
+                            <span onclick="addEmoji('🎉')">🎉</span>
+                            <span onclick="addEmoji('📚')">📚</span>
+                            <span onclick="addEmoji('🏫')">🏫</span>
+                            <span onclick="addEmoji('⏰')">⏰</span>
+                            <span onclick="addEmoji('✅')">✅</span>
+                        </div>
+                    </div>
+                    <textarea 
+                        id="messageInput" 
+                        placeholder="Digite sua mensagem para a diretoria..."
+                        rows="1"
+                    ></textarea>
+                    <button class="send-btn" onclick="sendMessage()">
+                        <span>🚀</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    <!-- Modal de Confirmação -->
+    <div id="confirmModal" class="modal">
+        <div class="modal-content small">
+            <h3>Confirmação</h3>
+            <p id="confirmMessage">Tem certeza que deseja realizar esta ação?</p>
+            <div class="modal-actions">
+                <button class="modal-btn confirm" onclick="confirmAction()">Sim</button>
+                <button class="modal-btn cancel" onclick="closeModal()">Cancelar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="chat.js"></script>
+</body>
+</html>

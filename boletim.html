@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boletim Escolar - Sistema Futurista</title>
+    <link rel="stylesheet" href="boletim.css">
+    <!-- SDK do Supabase -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="title">
+                    <span class="pulse"></span>
+                    BOLETIM ESCOLAR
+                </h1>
+                <p class="subtitle">Acompanhamento Acadêmico - Ano Letivo 2024</p>
+            </div>
+            <div class="student-info">
+                <div class="info-card">
+                    <h3>ALUNO(A)</h3>
+                    <p id="studentName">Carregando...</p>
+                </div>
+                <div class="info-card">
+                    <h3>MATRÍCULA</h3>
+                    <p id="studentId">Carregando...</p>
+                </div>
+                <div class="info-card">
+                    <h3>TURMA</h3>
+                    <p id="studentClass">Carregando...</p>
+                </div>
+                <div class="info-card">
+                    <h3>PERÍODO</h3>
+                    <p id="academicPeriod">1º Bimestre</p>
+                </div>
+            </div>
+        </header>
+
+        <!-- Controls -->
+        <div class="controls">
+            <div class="control-group">
+                <label for="periodSelect">Período Letivo:</label>
+                <select id="periodSelect" class="futurist-select">
+                    <option value="1">1º Bimestre</option>
+                    <option value="2">2º Bimestre</option>
+                    <option value="3">3º Bimestre</option>
+                    <option value="4">4º Bimestre</option>
+                    <option value="final">Avaliação Final</option>
+                </select>
+            </div>
+            <div class="control-group">
+                <label for="searchSubject">Buscar Matéria:</label>
+                <div class="search-container">
+                    <input type="text" id="searchSubject" placeholder="Digite o nome da disciplina...">
+                    <span class="search-icon">🔍</span>
+                </div>
+            </div>
+            <button id="printBtn" class="print-btn">
+                <span class="btn-icon">🖨️</span>
+                Imprimir Boletim
+            </button>
+        </div>
+
+        <!-- Grades Summary -->
+        <div class="summary-cards">
+            <div class="summary-card">
+                <div class="card-icon">📊</div>
+                <div class="card-content">
+                    <h3>Média Geral</h3>
+                    <p class="card-value" id="overallAverage">0.0</p>
+                    <span class="card-label">Pontuação</span>
+                </div>
+            </div>
+            <div class="summary-card">
+                <div class="card-icon">✅</div>
+                <div class="card-content">
+                    <h3>Status</h3>
+                    <p class="card-value" id="status">Carregando...</p>
+                    <span class="card-label">Situação</span>
+                </div>
+            </div>
+            <div class="summary-card">
+                <div class="card-icon">📚</div>
+                <div class="card-content">
+                    <h3>Disciplinas</h3>
+                    <p class="card-value" id="totalSubjects">0</p>
+                    <span class="card-label">Total</span>
+                </div>
+            </div>
+            <div class="summary-card">
+                <div class="card-icon">🎯</div>
+                <div class="card-content">
+                    <h3>Frequência</h3>
+                    <p class="card-value" id="attendance">0%</p>
+                    <span class="card-label">Presença</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Grades Table -->
+        <div class="grades-section">
+            <h2 class="section-title">Desempenho por Disciplina</h2>
+            
+            <div class="table-container">
+                <table class="grades-table" id="gradesTable">
+                    <thead>
+                        <tr>
+                            <th>Disciplina</th>
+                            <th>Professor</th>
+                            <th>1º Bim</th>
+                            <th>2º Bim</th>
+                            <th>3º Bim</th>
+                            <th>4º Bim</th>
+                            <th>Média</th>
+                            <th>Faltas</th>
+                            <th>Status</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="gradesTableBody">
+                        <tr>
+                            <td colspan="10" style="text-align: center; padding: 20px;">
+                                <div class="loading">Carregando dados do banco...</div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <p>Sistema de Boletim Escolar - Versão 2.0</p>
+                <p>Emitido em: <span id="issueDate">Carregando...</span></p>
+            </div>
+        </footer>
+    </div>
+
+</body>
+</html>

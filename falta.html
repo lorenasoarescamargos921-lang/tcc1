@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Controle de Faltas</title>
+    <link rel="stylesheet" href="falta.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="title">
+                    <span class="pulse"></span>
+                    CONTROLE DE FREQUÊNCIA
+                </h1>
+                <p class="subtitle">Acompanhamento de Presença e Faltas - 2024</p>
+            </div>
+            <div class="student-info">
+                <div class="info-card">
+                    <h3>ALUNO(A)</h3>
+                    <p id="studentName">Carlos Eduardo Santos</p>
+                </div>
+                <div class="info-card">
+                    <h3>MATRÍCULA</h3>
+                    <p id="studentId">202411234568</p>
+                </div>
+                <div class="info-card">
+                    <h3>TURMA</h3>
+                    <p id="studentClass">2º Ano B - Ensino Médio</p>
+                </div>
+                <div class="info-card">
+                    <h3>PERÍODO</h3>
+                    <p id="academicPeriod">1º Bimestre</p>
+                </div>
+            </div>
+        </header>
+
+        <!-- Controls -->
+        <div class="controls">
+            <div class="control-group">
+                <label for="periodSelect">Período Letivo:</label>
+                <select id="periodSelect" class="futurist-select">
+                    <option value="1">1º Bimestre</option>
+                    <option value="2">2º Bimestre</option>
+                    <option value="3">3º Bimestre</option>
+                    <option value="4">4º Bimestre</option>
+                </select>
+            </div>
+            <div class="control-group">
+                <label for="filterStatus">Filtrar por Status:</label>
+                <select id="filterStatus" class="futurist-select">
+                    <option value="all">Todas as Matérias</option>
+                    <option value="critical">Situação Crítica</option>
+                    <option value="warning">Atenção</option>
+                    <option value="good">Regular</option>
+                </select>
+            </div>
+            <button id="exportBtn" class="export-btn">
+                <span class="btn-icon">📊</span>
+                Exportar Relatório
+            </button>
+        </div>
+
+        <!-- Summary Cards -->
+        <div class="summary-cards">
+            <div class="summary-card critical">
+                <div class="card-icon">⚠️</div>
+                <div class="card-content">
+                    <h3>Faltas Totais</h3>
+                    <p class="card-value" id="totalFaltas">42</p>
+                    <span class="card-label">Dias letivos</span>
+                </div>
+            </div>
+            <div class="summary-card warning">
+                <div class="card-icon">📅</div>
+                <div class="card-content">
+                    <h3>Frequência Geral</h3>
+                    <p class="card-value" id="frequenciaGeral">76%</p>
+                    <span class="card-label">Percentual</span>
+                </div>
+            </div>
+            <div class="summary-card good">
+                <div class="card-icon">🎯</div>
+                <div class="card-content">
+                    <h3>Limite de Faltas</h3>
+                    <p class="card-value" id="limiteFaltas">25%</p>
+                    <span class="card-label">Restante</span>
+                </div>
+            </div>
+            <div class="summary-card">
+                <div class="card-icon">📚</div>
+                <div class="card-content">
+                    <h3>Matérias em Crítico</h3>
+                    <p class="card-value" id="materiasCriticas">3</p>
+                    <span class="card-label">Atenção</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Frequência por Matéria -->
+        <div class="frequencia-section">
+            <h2 class="section-title">
+                <span class="icon">📊</span>
+                Frequência por Matéria
+            </h2>
+            
+            <div class="materias-grid" id="materiasGrid">
+                <!-- Cards das matérias serão gerados via JavaScript -->
+            </div>
+        </div>
+
+        <!-- Tabela Detalhada -->
+        <div class="tabela-section">
+            <h2 class="section-title">
+                <span class="icon">📋</span>
+                Detalhamento de Faltas
+            </h2>
+            
+            <div class="table-container">
+                <table class="faltas-table" id="faltasTable">
+                    <thead>
+                        <tr>
+                            <th>Matéria</th>
+                            <th>Professor</th>
+                            <th>Faltas</th>
+                            <th>Aulas Totais</th>
+                            <th>Frequência</th>
+                            <th>Status</th>
+                            <th>Limite</th>
+                            <th>Previsão</th>
+                        </tr>
+                    </thead>
+                    <tbody id="faltasTableBody">
+                        <!-- Dados serão inseridos via JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Alertas e Recomendações -->
+        <div class="alertas-section">
+            <h2 class="section-title">
+                <span class="icon">⚠️</span>
+                Alertas e Recomendações
+            </h2>
+            
+            <div class="alertas-grid" id="alertasGrid">
+                <!-- Alertas serão gerados via JavaScript -->
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <p>Sistema de Controle de Frequência - Versão 2.0</p>
+                <p>Atualizado em: <span id="updateDate">15/04/2024</span></p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Modal para detalhes -->
+    <div id="detailsModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2 id="modalTitle">Detalhes da Frequência</h2>
+            <div id="modalContent">
+                <!-- Conteúdo será preenchido via JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <script src="falta.js"></script>
+</body>
+</html>

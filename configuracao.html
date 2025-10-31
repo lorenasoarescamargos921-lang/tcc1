@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configurações do Aluno</title>
+    <link rel="stylesheet" href="configuracao.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+    <div class="container">
+        <header class="main-header">
+            <h1>Configurações do Aluno</h1>
+        </header>
+
+        <nav class="config-menu">
+            <div class="menu-item active">
+                <input type="checkbox" id="info-pessoais" checked>
+                <label for="info-pessoais">Informações Pessoais</label>
+            </div>
+            <div class="menu-item">
+                <input type="checkbox" id="seguranca">
+                <label for="seguranca">Segurança</label>
+            </div>
+        </nav>
+
+        <div class="divider"></div>
+
+        <main class="content">
+            <!-- Alteração de E-mail -->
+            <section class="config-section">
+                <h2>ALTERAÇÃO DE E-MAIL PESSOAL</h2>
+                <div class="form-group">
+                    <label>E-mail:</label>
+                    <input type="email" class="email-input" value="" readonly>
+                </div>
+                <button class="btn-alterar" onclick="alterarEmail()">Alterar</button>
+            </section>
+
+            <div class="divider"></div>
+
+            <!-- Informações do Aluno -->
+            <section class="info-section">
+                <div class="info-row">
+                    <span class="info-label">RM:</span>
+                    <span class="info-value" id="rm-value"></span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Nome Completo:</span>
+                    <span class="info-value" id="nome-value"></span>
+                </div>
+            </section>
+
+            <!-- Dados Acadêmicos -->
+            <section class="info-section">
+                <div class="info-row">
+                    <span class="info-label">Turma:</span>
+                    <span class="info-value" id="turma-value"></span>
+                </div>
+            </section>
+
+            <div class="divider"></div>
+
+            <!-- Documentos Pessoais -->
+            <section class="config-section">
+                <h2>DOCUMENTOS PESSOAIS</h2>
+                <div class="documents-grid">
+                    <div class="document-item">
+                        <span class="doc-label">CPF:</span>
+                        <span class="doc-value" id="cpf-value"></span>
+                    </div>
+                </div>
+            </section>
+
+            <div class="divider"></div>
+
+            <!-- Alteração de Endereço -->
+            <section class="config-section">
+                <h2>ALTERAÇÃO DE DADOS DE ENDEREÇO</h2>
+                <div class="address-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Endereço:</label>
+                            <input type="text" id="endereco-input" value="">
+                        </div>
+                        <div class="form-group">
+                            <label>Complemento:</label>
+                            <input type="text" id="complemento-input" placeholder="">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Bairro:</label>
+                        <input type="text" id="bairro-input" value="">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Cidade:</label>
+                            <input type="text" id="cidade-input" value="">
+                        </div>
+                        <div class="form-group">
+                            <label>Telefone:</label>
+                            <input type="tel" id="telefone-input" value="">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Número:</label>
+                            <input type="text" id="numero-input" value="">
+                        </div>
+                        <div class="form-group">
+                            <label>CEP:</label>
+                            <input type="text" id="cep-input" value="">
+                        </div>
+                        <div class="form-group">
+                            <label>UF:</label>
+                            <select id="estado-select">
+                                <option value="SP">SP</option>
+                                <option value="RJ">RJ</option>
+                                <option value="MG">MG</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <button class="btn-alterar" onclick="alterarEndereco()">Salvar Endereço</button>
+            </section>
+
+            <div class="divider"></div>
+
+            <!-- Alteração de Senha -->
+            <section class="config-section">
+                <h2>ALTERAÇÃO DE SENHA</h2>
+                <div class="password-form">
+                    <div class="form-group">
+                        <label>Senha atual:</label>
+                        <input type="password" id="senha-atual" placeholder="">
+                    </div>
+                    <div class="form-group">
+                        <label>Nova senha:</label>
+                        <input type="password" id="nova-senha" placeholder="">
+                    </div>
+                    <div class="form-group">
+                        <label>Repetir nova senha:</label>
+                        <input type="password" id="confirmar-senha" placeholder="">
+                    </div>
+                </div>
+                <button class="btn-salvar" onclick="salvarSenha()">Alterar Senha</button>
+            </section>
+
+            <div class="divider"></div>
+
+            <!-- Informações de Contato -->
+            <section class="config-section">
+                <h2>INFORMAÇÕES DE CONTATO</h2>
+                <div class="form-group">
+                    <label>Telefone para Contato:</label>
+                    <input type="tel" id="telefone-contato" value="">
+                </div>
+                <div class="form-group">
+                    <label>Telefone de Emergência:</label>
+                    <input type="tel" id="telefone-emergencia" value="">
+                </div>
+                <button class="btn-salvar" onclick="salvarContatos()">Salvar Contatos</button>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal de Confirmação -->
+    <div class="modal" id="confirmationModal">
+        <div class="modal-content">
+            <h3 id="modalTitle">Confirmação</h3>
+            <p id="modalMessage">Tem certeza que deseja realizar esta ação?</p>
+            <div class="modal-actions">
+                <button class="btn-confirm" onclick="confirmAction()">Confirmar</button>
+                <button class="btn-cancel" onclick="cancelAction()">Cancelar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="configuracao.js"></script>
+</body>
+</html>

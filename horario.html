@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Horário de Aulas - InfoMorita</title>
+    <link rel="stylesheet" href="horario.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📅 Meu Horário</h1>
+        </header>
+
+        <div class="week-days">
+            <button class="day-btn active" data-day="segunda">Seg</button>
+            <button class="day-btn" data-day="terca">Ter</button>
+            <button class="day-btn" data-day="quarta">Qua</button>
+            <button class="day-btn" data-day="quinta">Qui</button>
+            <button class="day-btn" data-day="sexta">Sex</button>
+        </div>
+
+        <div class="schedule">
+            <div class="schedule-day active" id="segunda">
+                <div class="class-item">
+                    <div class="time">08:40 - 09:30</div>
+                    <div class="subject">Matemática</div>
+                    <div class="room">sala 18</div>
+                </div>
+                <div class="class-item">
+                    <div class="time">09:30 - 10:20</div>
+                    <div class="subject">Matemática</div>
+                    <div class="room">Sala 18</div>
+                </div>
+                <div class="break">
+                    <div class="time">10:20 - 10:40</div>
+                    <div class="subject">Intervalo</div>
+                </div>
+                <div class="class-item">
+                    <div class="time">10:40 - 11:30</div>
+                    <div class="subject">Português</div>
+                    <div class="room">Sala 01</div>
+                </div>
+                <div class="class-item">
+                    <div class="time">11:30 - 12:20</div>
+                    <div class="subject">História</div>
+                    <div class="room">Sala 17</div>
+                </div>
+                <div class="break">
+                    <div class="time">12:20 - 13:30</div>
+                    <div class="subject">Almoço</div>
+                </div>
+                <div class="class-item">
+                    <div class="time">13:30 - 14:20</div>
+                    <div class="subject">MCIE</div>
+                    <div class="room">Lab 24</div>
+                </div>
+                <div class="class-item">
+                    <div class="time">14:20 - 15:00</div>
+                    <div class="subject">Inglês</div>
+                    <div class="room">Sala 07</div>
+                </div>
+                <div class="break">
+                    <div class="time">15:00 - 15:20</div>
+                    <div class="subject">Intervalo</div>
+                </div>
+                <div class="class-item">
+                    <div class="time">15:20 - 16:10</div>
+                    <div class="subject">Artes</div>
+                    <div class="room">sala 15</div>
+                </div>
+                <div class="class-item">
+                    <div class="time">16:10 - 17:00</div>
+                    <div class="subject">Matemática</div>
+                    <div class="room">Sala 18</div>
+                </div>
+            </div>
+
+            <div class="schedule-day" id="terca">
+                <div class="class-item">
+                    <div class="time">08:40 - 09:30</div>
+                    <div class="subject">Inglês</div>
+                    <div class="room">Sala 10</div>
+                </div>
+                <div class="class-item">
+                    <div class="time">09:30 - 10:20</div>
+                    <div class="subject">Ciências</div>
+                    <div class="room">Lab 03</div>
+                </div>
+                <div class="break">
+                    <div class="time">10:20 - 10:40</div>
+                    <div class="subject">Intervalo</div>
+                </div>
+                <div class="class-item">
+                    <div class="time">10:40 - 11:30</div>
+                    <div class="subject">História</div>
+                    <div class="room">Sala 15</div>
+                </div>
+                <div class="class-item">
+                    <div class="time">11:30 - 12:20</div>
+                    <div class="subject">Português</div>
+                    <div class="room">Sala 08</div>
+                </div>
+                <div class="break">
+                    <div class="time">12:20 - 13:30</div>
+                    <div class="subject">Almoço</div>
+                </div>
+                <div class="class-item">
+                    <div class="time">13:30 - 14:20</div>
+                    <div class="subject">Matemática</div>
+                    <div class="room">Sala 12</div>
+                </div>
+                <div class="class-item">
+                    <div class="time">14:20 - 15:00</div>
+                    <div class="subject">Programação</div>
+                    <div class="room">Lab 05</div>
+                </div>
+                <div class="break">
+                    <div class="time">15:00 - 15:20</div>
+                    <div class="subject">Intervalo</div>
+                </div>
+                <div class="class-item">
+                    <div class="time">15:20 - 16:10</div>
+                    <div class="subject">Ciências</div>
+                    <div class="room">Lab 03</div>
+                </div>
+                <div class="class-item">
+                    <div class="time">16:10 - 17:00</div>
+                    <div class="subject">Inglês</div>
+                    <div class="room">Sala 10</div>
+                </div>
+            </div>
+
+            <div class="schedule-day" id="quarta">
+                <div class="class-item">
+                    <div class="time">08:40 - 09:30</div>
+                    <div class="subject">Português</div>
+                    <div class="room">Sala 08</div>
+                </div>
+                <div class="class-item">
+                    <div class="time">09:30 - 10:20</div>
+                    <div class="subject">Programação</div>
+                    <div class="room">Lab 05</div>
+                </div>
+                <div class="break">
+                    <div class="time">10:20 - 10:40</div>
+                    <div class="subject">Intervalo</div>
+                </div>
+                <div class="class-item">
+                    <div class="time">10:40 - 11:30</div>
+                    <div class="subject">Matemática</div>
+                    <div class="room">Sala 12</div>
+                </div>
+                <div class="class-item">
+                    <div class="time">11:30 - 12:20</div>
+                    <div class="subject">Inglês</div>
+                    <div class="room">Sala 10</div>
+                </div>
+                <div class="break">
+                    <div class="time">12:20 - 13:30</div>
+                    <div class="subject">Almoço</div>
+                </div>
+                <div class="class-item">
+                    <div class="time">13:30 - 14:20</div>
+                    <div class="subject">História</div>
+                    <div class="room">Sala 15</div>
+                </div>
+                <div class="class-item">
+                    <div class="time">14:20 - 15:00</div>
+                    <div class="subject">Ciências</div>
+                    <div class="room">Lab 03</div>
+                </div>
+                <div class="break">
+                    <div class="time">15:00 - 15:20</div>
+                    <div class="subject">Intervalo</div>
+                </div>
+                <div class="class-item">
+                    <div class="time">15:20 - 16:10</div>
+                    <div class="subject">Português</div>
+                    <div class="room">Sala 08</div>
+                </div>
+                <div class="class-item">
+                    <div class="time">16:10 - 17:00</div>
+                    <div class="subject">Programação</div>
+                    <div class="room">Lab 05</div>
+                </div>
+            </div>
+
+            <div class="schedule-day" id="quinta">
+                <div class="class-item">
+                    <div class="time">08:40 - 09:30</div>
+                    <div class="subject">Matemática</div>
+                    <div class="room">Sala 12</div>
+                </div>
+                <div class="class-item">
+                    <div class="time">09:30 - 10:20</div>
+                    <div class="subject">História</div>
+                    <div class="room">Sala 15</div>
+                </div>
+                <div class="break">
+                    <div class="time">10:20 - 10:40</div>
+                    <div class="subject">Intervalo</div>
+                </div>
+                <div class="class-item">
+                    <div class="time">10:40 - 11:30</div>
+                    <div class="subject">Ciências</div>
+                    <div class="room">Lab 03</div>
+                </div>
+                <div class="class-item">
+                    <div class="time">11:30 - 12:20</div>
+                    <div class="subject">Inglês</div>
+                    <div class="room">Sala 10</div>
+                </div>
+                <div class="break">
+                    <div class="time">12:20 - 13:30</div>
+                    <div class="subject">Almoço</div>
+                </div>
+                <div class="class-item">
+                    <div class="time">13:30 - 14:20</div>
+                    <div class="subject">Programação</div>
+                    <div class="room">Lab 05</div>
+                </div>
+                <div class="class-item">
+                    <div class="time">14:20 - 15:00</div>
+                    <div class="subject">Português</div>
+                    <div class="room">Sala 08</div>
+                </div>
+                <div class="break">
+                    <div class="time">15:00 - 15:20</div>
+                    <div class="subject">Intervalo</div>
+                </div>
+                <div class="class-item">
+                    <div class="time">15:20 - 16:10</div>
+                    <div class="subject">Matemática</div>
+                    <div class="room">Sala 12</div>
+                </div>
+                <div class="class-item">
+                    <div class="time">16:10 - 17:00</div>
+                    <div class="subject">História</div>
+                    <div class="room">Sala 15</div>
+                </div>
+            </div>
+
+            <div class="schedule-day" id="sexta">
+                <div class="class-item">
+                    <div class="time">08:40 - 09:30</div>
+                    <div class="subject">Ciências</div>
+                    <div class="room">Lab 03</div>
+                </div>
+                <div class="class-item">
+                    <div class="time">09:30 - 10:20</div>
+                    <div class="subject">Inglês</div>
+                    <div class="room">Sala 10</div>
+                </div>
+                <div class="break">
+                    <div class="time">10:20 - 10:40</div>
+                    <div class="subject">Intervalo</div>
+                </div>
+                <div class="class-item">
+                    <div class="time">10:40 - 11:30</div>
+                    <div class="subject">Programação</div>
+                    <div class="room">Lab 05</div>
+                </div>
+                <div class="class-item">
+                    <div class="time">11:30 - 12:20</div>
+                    <div class="subject">Matemática</div>
+                    <div class="room">Sala 12</div>
+                </div>
+                <div class="break">
+                    <div class="time">12:20 - 13:30</div>
+                    <div class="subject">Almoço</div>
+                </div>
+                <div class="class-item">
+                    <div class="time">13:30 - 14:20</div>
+                    <div class="subject">Português</div>
+                    <div class="room">Sala 08</div>
+                </div>
+                <div class="class-item">
+                    <div class="time">14:20 - 15:00</div>
+                    <div class="subject">História</div>
+                    <div class="room">Sala 15</div>
+                </div>
+                <div class="break">
+                    <div class="time">15:00 - 15:20</div>
+                    <div class="subject">Intervalo</div>
+                </div>
+                <div class="class-item">
+                    <div class="time">15:20 - 16:10</div>
+                    <div class="subject">Ciências</div>
+                    <div class="room">Lab 03</div>
+                </div>
+                <div class="class-item">
+                    <div class="time">16:10 - 17:00</div>
+                    <div class="subject">Inglês</div>
+                    <div class="room">Sala 10</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="horario.js"></script>
+</body>
+</html>

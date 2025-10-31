@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biblioteca Digital - Matérias Gerais</title>
+    <link rel="stylesheet" href="livros.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="title">
+                    <span class="pulse"></span>
+                    BIBLIOTECA DIGITAL
+                </h1>
+                <p class="subtitle">Livros das matérias da grade curricular</p>
+            </div>
+            <div class="header-stats">
+                <div class="stat-card">
+                    <div class="stat-icon">📚</div>
+                    <div class="stat-info">
+                        <h3>Total de Livros</h3>
+                        <p id="totalBooks">0</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📖</div>
+                    <div class="stat-info">
+                        <h3>Matérias</h3>
+                        <p id="totalSubjects">0</p>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Filtros -->
+        <div class="filters">
+            <div class="filter-group">
+                <label for="subjectFilter">Filtrar por Matéria:</label>
+                <select id="subjectFilter" class="futurist-select">
+                    <option value="all">Todas as Matérias</option>
+                    <option value="matematica">Matemática</option>
+                    <option value="portugues">Português</option>
+                    <option value="fisica">Física</option>
+                    <option value="quimica">Química</option>
+                    <option value="biologia">Biologia</option>
+                    <option value="historia">História</option>
+                    <option value="geografia">Geografia</option>
+                    <option value="ingles">Inglês</option>
+                    <option value="espanhol">Espanhol</option>
+                    <option value="filosofia">Filosofia</option>
+                    <option value="sociologia">Sociologia</option>
+                    <option value="artes">Artes</option>
+                    <option value="educacao-fisica">Educação Física</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label for="searchBooks">Buscar Livros:</label>
+                <div class="search-container">
+                    <input type="text" id="searchBooks" placeholder="Digite o nome do livro ou autor...">
+                    <span class="search-icon">🔍</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Área para Adicionar Livros Manualmente -->
+        <div class="manual-add-section">
+            <h2 class="section-title">
+                <span class="icon">➕</span>
+                Adicionar Livros Manualmente
+            </h2>
+            <div class="add-instructions">
+                <p><strong>Como usar:</strong> Edite o código HTML abaixo para adicionar seus livros. Copie e cole a estrutura do livro exemplo.</p>
+            </div>
+        </div>
+
+        <!-- LIVROS - ÁREA PARA EDIÇÃO MANUAL -->
+        <!-- COLE OS SEUS LIVROS AQUI DENTRO DA DIV books-container -->
+        
+        <div class="books-container" id="booksContainer">
+            <!-- 
+            ===============================================
+            COPIAR E COLAR A ESTRUTURA ABAIXO PARA CADA LIVRO NOVO
+            ===============================================
+            
+            <div class="book-card" data-subject="MATERIA_AQUI" data-title="TITULO_AQUI" data-author="AUTOR_AQUI">
+                <div class="book-cover">
+                    <span class="subject-icon">EMOJI_MATERIA</span>
+                </div>
+                <div class="book-content">
+                    <span class="book-category">NOME_MATERIA</span>
+                    <h3 class="book-title">TÍTULO DO LIVRO</h3>
+                    <div class="book-author">
+                        <span>✍️</span>
+                        NOME DO AUTOR
+                    </div>
+                    <div class="book-meta">
+                        <span>📅 Adicionado em: 00/00/0000</span>
+                        <span>📄 PDF</span>
+                    </div>
+                    <div class="book-actions">
+                        <button class="book-btn" onclick="viewPdf('NOME_ARQUIVO.pdf')">
+                            <span>👁️</span>
+                            Visualizar
+                        </button>
+                        <button class="book-btn primary" onclick="downloadBook('NOME_ARQUIVO.pdf')">
+                            <span>📥</span>
+                            Download
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            ===============================================
+            EXEMPLOS PRONTOS - PODE USAR COMO MODELO
+            ===============================================
+            -->
+
+            <!-- EXEMPLO 1: Matemática -->
+            <div class="book-card" data-subject="matematica" data-title="Matemática - Volume 1" data-author="Carlos Alberto">
+                <div class="book-cover">
+                    <span class="subject-icon">🧮</span>
+                </div>
+                <div class="book-content">
+                    <span class="book-category">Matemática</span>
+                    <h3 class="book-title">Matemática - Volume 1</h3>
+                    <div class="book-author">
+                        <span>✍️</span>
+                        Carlos Alberto
+                    </div>
+                    <div class="book-meta">
+                        <span>📅 Adicionado em: 15/04/2024</span>
+                        <span>📄 PDF - 2.3 MB</span>
+                    </div>
+                    <div class="book-actions">
+                        <button class="book-btn" onclick="viewPdf('matematica-volume1.pdf')">
+                            <span>👁️</span>
+                            Visualizar
+                        </button>
+                        <button class="book-btn primary" onclick="downloadBook('matematica-volume1.pdf')">
+                            <span>📥</span>
+                            Download
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- EXEMPLO 2: Português -->
+            <div class="book-card" data-subject="portugues" data-title="Gramática da Língua Portuguesa" data-author="Maria Silva">
+                <div class="book-cover">
+                    <span class="subject-icon">📝</span>
+                </div>
+                <div class="book-content">
+                    <span class="book-category">Português</span>
+                    <h3 class="book-title">Gramática da Língua Portuguesa</h3>
+                    <div class="book-author">
+                        <span>✍️</span>
+                        Maria Silva
+                    </div>
+                    <div class="book-meta">
+                        <span>📅 Adicionado em: 14/04/2024</span>
+                        <span>📄 PDF - 1.8 MB</span>
+                    </div>
+                    <div class="book-actions">
+                        <button class="book-btn" onclick="viewPdf('gramatica-portugues.pdf')">
+                            <span>👁️</span>
+                            Visualizar
+                        </button>
+                        <button class="book-btn primary" onclick="downloadBook('gramatica-portugues.pdf')">
+                            <span>📥</span>
+                            Download
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- EXEMPLO 3: Física -->
+            <div class="book-card" data-subject="fisica" data-title="Física Básica - Mecânica" data-author="Roberto Santos">
+                <div class="book-cover">
+                    <span class="subject-icon">⚡</span>
+                </div>
+                <div class="book-content">
+                    <span class="book-category">Física</span>
+                    <h3 class="book-title">Física Básica - Mecânica</h3>
+                    <div class="book-author">
+                        <span>✍️</span>
+                        Roberto Santos
+                    </div>
+                    <div class="book-meta">
+                        <span>📅 Adicionado em: 13/04/2024</span>
+                        <span>📄 PDF - 3.1 MB</span>
+                    </div>
+                    <div class="book-actions">
+                        <button class="book-btn" onclick="viewPdf('fisica-mecanica.pdf')">
+                            <span>👁️</span>
+                            Visualizar
+                        </button>
+                        <button class="book-btn primary" onclick="downloadBook('fisica-mecanica.pdf')">
+                            <span>📥</span>
+                            Download
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- EXEMPLO 4: Química -->
+            <div class="book-card" data-subject="quimica" data-title="Química Geral" data-author="Ana Oliveira">
+                <div class="book-cover">
+                    <span class="subject-icon">🧪</span>
+                </div>
+                <div class="book-content">
+                    <span class="book-category">Química</span>
+                    <h3 class="book-title">Química Geral</h3>
+                    <div class="book-author">
+                        <span>✍️</span>
+                        Ana Oliveira
+                    </div>
+                    <div class="book-meta">
+                        <span>📅 Adicionado em: 12/04/2024</span>
+                        <span>📄 PDF - 2.7 MB</span>
+                    </div>
+                    <div class="book-actions">
+                        <button class="book-btn" onclick="viewPdf('quimica-geral.pdf')">
+                            <span>👁️</span>
+                            Visualizar
+                        </button>
+                        <button class="book-btn primary" onclick="downloadBook('quimica-geral.pdf')">
+                            <span>📥</span>
+                            Download
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- EXEMPLO 5: Biologia -->
+            <div class="book-card" data-subject="biologia" data-title="Biologia Celular" data-author="Paula Rodrigues">
+                <div class="book-cover">
+                    <span class="subject-icon">🔬</span>
+                </div>
+                <div class="book-content">
+                    <span class="book-category">Biologia</span>
+                    <h3 class="book-title">Biologia Celular</h3>
+                    <div class="book-author">
+                        <span>✍️</span>
+                        Paula Rodrigues
+                    </div>
+                    <div class="book-meta">
+                        <span>📅 Adicionado em: 11/04/2024</span>
+                        <span>📄 PDF - 2.9 MB</span>
+                    </div>
+                    <div class="book-actions">
+                        <button class="book-btn" onclick="viewPdf('biologia-celular.pdf')">
+                            <span>👁️</span>
+                            Visualizar
+                        </button>
+                        <button class="book-btn primary" onclick="downloadBook('biologia-celular.pdf')">
+                            <span>📥</span>
+                            Download
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- EXEMPLO 6: História -->
+            <div class="book-card" data-subject="historia" data-title="História do Brasil" data-author="José Pereira">
+                <div class="book-cover">
+                    <span class="subject-icon">📜</span>
+                </div>
+                <div class="book-content">
+                    <span class="book-category">História</span>
+                    <h3 class="book-title">História do Brasil</h3>
+                    <div class="book-author">
+                        <span>✍️</span>
+                        José Pereira
+                    </div>
+                    <div class="book-meta">
+                        <span>📅 Adicionado em: 10/04/2024</span>
+                        <span>📄 PDF - 2.5 MB</span>
+                    </div>
+                    <div class="book-actions">
+                        <button class="book-btn" onclick="viewPdf('historia-brasil.pdf')">
+                            <span>👁️</span>
+                            Visualizar
+                        </button>
+                        <button class="book-btn primary" onclick="downloadBook('historia-brasil.pdf')">
+                            <span>📥</span>
+                            Download
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- EXEMPLO 7: Geografia -->
+            <div class="book-card" data-subject="geografia" data-title="Geografia Geral" data-author="Fernanda Costa">
+                <div class="book-cover">
+                    <span class="subject-icon">🌎</span>
+                </div>
+                <div class="book-content">
+                    <span class="book-category">Geografia</span>
+                    <h3 class="book-title">Geografia Geral</h3>
+                    <div class="book-author">
+                        <span>✍️</span>
+                        Fernanda Costa
+                    </div>
+                    <div class="book-meta">
+                        <span>📅 Adicionado em: 09/04/2024</span>
+                        <span>📄 PDF - 2.2 MB</span>
+                    </div>
+                    <div class="book-actions">
+                        <button class="book-btn" onclick="viewPdf('geografia-geral.pdf')">
+                            <span>👁️</span>
+                            Visualizar
+                        </button>
+                        <button class="book-btn primary" onclick="downloadBook('geografia-geral.pdf')">
+                            <span>📥</span>
+                            Download
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- EXEMPLO 8: Inglês -->
+            <div class="book-card" data-subject="ingles" data-title="English Grammar" data-author="John Smith">
+                <div class="book-cover">
+                    <span class="subject-icon">🔤</span>
+                </div>
+                <div class="book-content">
+                    <span class="book-category">Inglês</span>
+                    <h3 class="book-title">English Grammar</h3>
+                    <div class="book-author">
+                        <span>✍️</span>
+                        John Smith
+                    </div>
+                    <div class="book-meta">
+                        <span>📅 Adicionado em: 08/04/2024</span>
+                        <span>📄 PDF - 1.9 MB</span>
+                    </div>
+                    <div class="book-actions">
+                        <button class="book-btn" onclick="viewPdf('english-grammar.pdf')">
+                            <span>👁️</span>
+                            Visualizar
+                        </button>
+                        <button class="book-btn primary" onclick="downloadBook('english-grammar.pdf')">
+                            <span>📥</span>
+                            Download
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 
+            ===============================================
+            ADICIONE SEUS LIVROS AQUI
+            ===============================================
+            COPIE A ESTRUTURA ACIMA E COLE AQUI, MODIFICANDO OS DADOS
+            -->
+
+        </div>
+
+        <!-- Guia Rápido -->
+        <div class="quick-guide">
+            <h2 class="section-title">
+                <span class="icon">📋</span>
+                Guia Rápido para Adicionar Livros
+            </h2>
+            <div class="guide-steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h4>Copie a Estrutura</h4>
+                        <p>Use um dos exemplos acima como modelo</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h4>Modifique os Dados</h4>
+                        <p>Altere título, autor, matéria e data</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h4>Escolha o Emoji</h4>
+                        <p>Use o emoji correto para cada matéria</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h4>Cole no HTML</h4>
+                        <p>Adicione dentro da div books-container</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="subjects-reference">
+                <h4>Emojis das Matérias:</h4>
+                <div class="subjects-list">
+                    <span>🧮 Matemática</span>
+                    <span>📝 Português</span>
+                    <span>⚡ Física</span>
+                    <span>🧪 Química</span>
+                    <span>🔬 Biologia</span>
+                    <span>📜 História</span>
+                    <span>🌎 Geografia</span>
+                    <span>🔤 Inglês</span>
+                    <span>🇪🇸 Espanhol</span>
+                    <span>💭 Filosofia</span>
+                    <span>👥 Sociologia</span>
+                    <span>🎨 Artes</span>
+                    <span>⚽ Educação Física</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <p>Biblioteca Digital - Matérias Gerais</p>
+                <p>Livros disponíveis: <span id="footerBookCount">0</span> | Matérias: <span id="footerSubjectCount">0</span></p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Modal de Visualização do PDF -->
+    <div id="pdfModal" class="modal">
+        <div class="modal-content large">
+            <span class="close-modal" onclick="closePdfModal()">&times;</span>
+            <div class="pdf-viewer" id="pdfViewer">
+                <div class="pdf-placeholder">
+                    <div class="pdf-icon">📚</div>
+                    <h3 id="pdfTitle">Visualizador de PDF</h3>
+                    <p id="pdfDescription">O PDF será carregado aqui...</p>
+                </div>
+            </div>
+            <div class="pdf-actions">
+                <button class="pdf-btn" onclick="downloadPdf()">
+                    <span>📥</span>
+                    Download
+                </button>
+                <button class="pdf-btn" onclick="printPdf()">
+                    <span>🖨️</span>
+                    Imprimir
+                </button>
+                <button class="pdf-btn" onclick="closePdfModal()">
+                    <span>❌</span>
+                    Fechar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="livros.js"></script>
+</body>
+</html>

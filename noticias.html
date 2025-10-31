@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notícias Escolares - Sistema Futurista</title>
+    <link rel="stylesheet" href="noticias.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="title">
+                    <span class="pulse"></span>
+                    NOTÍCIAS ESCOLARES
+                </h1>
+                <p class="subtitle">Fique por dentro dos eventos, passeios e novidades da escola</p>
+            </div>
+            <div class="header-stats">
+                <div class="stat-card">
+                    <div class="stat-icon">📅</div>
+                    <div class="stat-info">
+                        <h3>Próximo Evento</h3>
+                        <p id="nextEvent">Feira de Ciências</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🎯</div>
+                    <div class="stat-info">
+                        <h3>Notícias Ativas</h3>
+                        <p id="activeNews">12</p>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Controls -->
+        <div class="controls">
+            <div class="control-group">
+                <label for="categoryFilter">Filtrar por Categoria:</label>
+                <select id="categoryFilter" class="futurist-select">
+                    <option value="all">Todas as Categorias</option>
+                    <option value="events">Eventos</option>
+                    <option value="trips">Passeios</option>
+                    <option value="academic">Acadêmico</option>
+                    <option value="sports">Esportes</option>
+                    <option value="cultural">Cultural</option>
+                </select>
+            </div>
+            <div class="control-group">
+                <label for="searchNews">Buscar Notícias:</label>
+                <div class="search-container">
+                    <input type="text" id="searchNews" placeholder="Digite para buscar...">
+                    <span class="search-icon">🔍</span>
+                </div>
+            </div>
+            <button id="refreshBtn" class="refresh-btn">
+                <span class="btn-icon">🔄</span>
+                Atualizar
+            </button>
+        </div>
+
+        <!-- Featured News -->
+        <div class="featured-section">
+            <h2 class="section-title">
+                <span class="icon">⭐</span>
+                Destaque da Semana
+            </h2>
+            <div class="featured-news" id="featuredNews">
+                <!-- Notícia em destaque será gerada via JavaScript -->
+            </div>
+        </div>
+
+        <!-- News Grid -->
+        <div class="news-section">
+            <h2 class="section-title">
+                <span class="icon">📰</span>
+                Todas as Notícias
+            </h2>
+            
+            <div class="news-grid" id="newsGrid">
+                <!-- Notícias serão geradas via JavaScript -->
+            </div>
+        </div>
+
+        <!-- Events Calendar -->
+        <div class="events-section">
+            <h2 class="section-title">
+                <span class="icon">📅</span>
+                Calendário de Eventos
+            </h2>
+            
+            <div class="events-timeline" id="eventsTimeline">
+                <!-- Eventos serão gerados via JavaScript -->
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="actions-section">
+            <h2 class="section-title">
+                <span class="icon">⚡</span>
+                Ações Rápidas
+            </h2>
+            
+            <div class="actions-grid">
+                <div class="action-card" onclick="showCategory('events')">
+                    <div class="action-icon">🎪</div>
+                    <h3>Eventos</h3>
+                    <p>Próximos eventos escolares</p>
+                </div>
+                <div class="action-card" onclick="showCategory('trips')">
+                    <div class="action-icon">🚌</div>
+                    <h3>Passeios</h3>
+                    <p>Visitas técnicas e culturais</p>
+                </div>
+                <div class="action-card" onclick="showCategory('sports')">
+                    <div class="action-icon">⚽</div>
+                    <h3>Esportes</h3>
+                    <p>Competições e jogos</p>
+                </div>
+                <div class="action-card" onclick="showModal('subscribe')">
+                    <div class="action-icon">🔔</div>
+                    <h3>Notificações</h3>
+                    <p>Receba alertas</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <p>Portal de Notícias Escolares - Versão 2.0</p>
+                <p>Última atualização: <span id="lastUpdate">15/04/2024</span></p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Modal para detalhes da notícia -->
+    <div id="newsModal" class="modal">
+        <div class="modal-content large">
+            <span class="close-modal">&times;</span>
+            <div id="modalContent">
+                <!-- Conteúdo será preenchido via JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de inscrição -->
+    <div id="subscribeModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>📧 Receba Notificações</h2>
+            <div class="subscribe-form">
+                <p>Cadastre-se para receber as últimas notícias da escola por email:</p>
+                <input type="email" placeholder="seu@email.com" class="futurist-input">
+                <div class="preference-options">
+                    <label class="checkbox-label">
+                        <input type="checkbox" checked>
+                        <span class="checkmark"></span>
+                        Eventos Escolares
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" checked>
+                        <span class="checkmark"></span>
+                        Passeios e Visitas
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox">
+                        <span class="checkmark"></span>
+                        Notas e Resultados
+                    </label>
+                </div>
+                <button class="subscribe-btn">Cadastrar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="noticias.js"></script>
+</body>
+</html>
